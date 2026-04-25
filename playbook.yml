@@ -1,0 +1,26 @@
+---
+- name: my playbook
+  hosts: localhost
+ 
+  vars:
+     appname: firstapp
+  tasks:
+     - name: first tasks
+       command: ls
+       register: reg_name
+      
+     - name: getting output
+       debug:
+          msg: "Application name is {{item}}"
+       loop:
+          - google
+          - yahoo
+          - firefox
+       register: webs
+          
+     - name: getting loop and register output
+       debug:
+           msg: "{{item.item}}"
+       loop: "{{webs.results}}"
+       debug:
+           var: webs.stdout
